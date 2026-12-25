@@ -1,0 +1,26 @@
+[package]
+name = "rexfiles"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0.105"
+base64 = "0.23.1"
+crossterm = "0.29.0"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+libc = "0.2.192"
+parquet = { version = "60.2.0", default-features = false, features = ["snap", "zstd", "lz4", "flate2", "flate2-rust_backend", "brotli"] }
+pulldown-cmark = { version = "0.13.6", default-features = false }
+ratatui = "0.30.2"
+rusqlite = { version = "0.44.0", features = ["bundled", "hooks"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-onig"] }
+two-face = "0.5.3"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+strip = true
